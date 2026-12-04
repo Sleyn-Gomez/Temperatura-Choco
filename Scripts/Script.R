@@ -11,14 +11,29 @@
 # 1. Instalación y carga de paquetes
 ###############################################################
 
-# Instalar paquetes 
-install.packages(c(
+# Paquetes necesarios para reproducir la investigación
+paquetes <- c(
   "ncdf4",
   "tidyverse",
   "terra",
+  "ggplot2",
   "geodata",
+  "sf",
   "gstat"
-))
+)
+
+# Identificar paquetes que no están instalados
+paquetes_faltantes <- paquetes[
+  !paquetes %in% installed.packages()[, "Package"]
+]
+
+# Instalar únicamente los paquetes faltantes
+if (length(paquetes_faltantes) > 0) {
+  install.packages(
+    paquetes_faltantes,
+    repos = "https://cloud.r-project.org"
+  )
+}
 
 # Cargar librerías
 library(ncdf4)
