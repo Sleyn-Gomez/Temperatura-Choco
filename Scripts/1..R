@@ -4,14 +4,6 @@
 # Tema:
 # Modelación geoestadística de la temperatura superficial
 # en el departamento del Chocó mediante kriging universal.
-#
-# Descripción:
-# Este script realiza:
-# 1. Lectura y preparación de los datos ERA5.
-# 2. Análisis exploratorio de la temperatura.
-# 3. Evaluación de la estacionariedad en media.
-# 4. Estimación del semivariograma empírico y teórico.
-# 5. Predicción espacial mediante kriging universal.
 ###############################################################
 
 
