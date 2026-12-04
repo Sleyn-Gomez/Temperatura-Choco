@@ -107,19 +107,8 @@ nc_close(nc)
 # 2.2 DELIMITACIÓN DEL ÁREA DE ESTUDIO
 #--------------------------------------------------------------
 
-# Obtener mapa de Colombia
-colombia <- geodata::gadm(
-  country = "COL",
-  level = 1,
-  path = tempdir()
-)
-
-colombia_sf <- st_as_sf(colombia)
-
-# Seleccionar Chocó
-choco <- colombia_sf[
-  colombia_sf$NAME_1 == "Chocó",
-]
+# Cargar la delimitación geográfica utilizada
+choco <- readRDS("choco.rds")
 
 # Convertir observaciones a objeto espacial
 datos_sf <- st_as_sf(
@@ -1072,3 +1061,13 @@ comparacion_cv <- rbind(
 
 print(round(comparacion_cv, 4))
 
+###############################################################
+# 11. INFORMACIÓN DE LA SESIÓN Y REPRODUCIBILIDAD
+###############################################################
+
+sessionInfo()
+
+writeLines(
+  capture.output(sessionInfo()),
+  "sessionInfo.txt"
+)
